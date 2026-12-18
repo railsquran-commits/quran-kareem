@@ -17,7 +17,8 @@ data class CatalogTrack(
     val id: String,
     val title: String,
     val surah: Int? = null,
-    val label: String? = null
+    val label: String? = null,
+    val url: String? = null
 )
 
 @Serializable
@@ -87,7 +88,7 @@ fun Recitation.buildTracks(surahs: List<Surah>, reciter: Reciter): List<TrackIte
                 key = t.id,
                 title = t.title,
                 surah = t.surah,
-                url = null,
+                url = t.url,
                 urlLow = null,
                 pageUrl = if (nq != null) "https://www.nourelquran.com/play-$nq.html?ref=site" else null,
                 nqId = nq,

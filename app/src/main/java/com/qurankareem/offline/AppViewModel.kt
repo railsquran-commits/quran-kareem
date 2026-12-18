@@ -17,6 +17,7 @@ import com.qurankareem.offline.data.UserAudioRow
 import com.qurankareem.offline.data.buildTracks
 import com.qurankareem.offline.data.recitationFor
 import com.qurankareem.offline.playback.PlayerState
+import com.qurankareem.offline.update.UpdateState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -42,6 +43,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val userAudio: StateFlow<List<UserAudioRow>> = repo.userAudio
     val settings: StateFlow<AppSettings> = settingsStore.state
     val player: StateFlow<PlayerState> = playerCtl.state
+    val updates: StateFlow<UpdateState> = qApp.updates.state
+    val versionName: String get() = qApp.updates.currentVersion
 
     private val _pending = MutableStateFlow<List<PendingAudio>>(emptyList())
     val pending: StateFlow<List<PendingAudio>> = _pending.asStateFlow()
@@ -296,6 +299,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun deleteUserAudio(id: Long) = repo.deleteUserAudio(id)
+
+    // ---------------- app updates ----------------
+
+    fun checkUpdates() = qApp.updates.check(manual = true)
+    fun startUpdate() = qApp.updates.downloadAndInstall()
+    fun openUpdatePage() = qApp.updates.openReleasePage()
+    fun onAppResumed() = qApp.updates.onAppResumed()
 
     fun clearCache() {
         viewModelScope.launch {

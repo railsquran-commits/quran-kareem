@@ -139,7 +139,7 @@ fun ReciterScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "${tracks.size.toArabicDigits()} ${if (reciter.source == "nourelquran") "تسجيلًا" else "سورة/تلاوة"}",
+                text = "${tracks.size.toArabicDigits()} ${if (reciter.source == "nourelquran" || reciter.source == "abdullah" || reciter.source == "nawadir") "تسجيلًا" else "سورة/تلاوة"}",
                 color = TextSecondary,
                 style = MaterialTheme.typography.labelMedium
             )
@@ -156,7 +156,7 @@ fun ReciterScreen(
                 ) {
                     Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("تحميل كل القرآن", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text(if (reciter.isFullMushaf) "تحميل كل القرآن" else "تحميل الكل", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -215,7 +215,7 @@ fun ReciterScreen(
             onDismissRequest = { showAllDialog = false },
             containerColor = CardNavy,
             title = {
-                Text("تحميل كل القرآن", fontFamily = AmiriFamily, fontWeight = FontWeight.Bold, color = Gold)
+                Text(if (reciter.isFullMushaf) "تحميل كل القرآن" else "تحميل الكل", fontFamily = AmiriFamily, fontWeight = FontWeight.Bold, color = Gold)
             },
             text = {
                 Text(

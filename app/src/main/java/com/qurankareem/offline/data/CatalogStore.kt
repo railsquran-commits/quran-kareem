@@ -16,11 +16,11 @@ class CatalogStore(private val context: Context) {
     private val cacheFile = File(context.filesDir, "catalog_cache.json")
 
     fun load(): Catalog {
-        return try {
-            if (cacheFile.exists()) json.decodeFromString<Catalog>(cacheFile.readText()) else asset()
-        } catch (_: Exception) {
-            asset()
-        }
+        val bundled = asset()
+        val cached = if (cacheFile.exists()) runCatching { json.decodeFromString<Catalog>(cacheFile.readText()) }.getOrNull() else null
+        // A new bundled catalog (higher version) replaces older refreshed caches so new
+        // reciters and collections appear right after an app update.
+        return if (cached != null && cached.version >= bundled.version) cached else bundled
     }
 
     fun asset(): Catalog =

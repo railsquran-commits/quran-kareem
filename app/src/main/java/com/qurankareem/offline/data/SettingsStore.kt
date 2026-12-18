@@ -25,7 +25,8 @@ data class AppSettings(
     val lowQuality: Boolean = false,
     val lastTrack: TrackItem? = null,
     val lastPosition: Long = 0L,
-    val lastRefreshAt: Long = 0L
+    val lastRefreshAt: Long = 0L,
+    val lastUpdateCheck: Long = 0L
 )
 
 class SettingsStore(context: Context) {
@@ -45,7 +46,8 @@ class SettingsStore(context: Context) {
                     lowQuality = p[KEY_LOW_QUALITY] ?: false,
                     lastTrack = track,
                     lastPosition = p[KEY_LAST_POS] ?: 0L,
-                    lastRefreshAt = p[KEY_LAST_REFRESH] ?: 0L
+                    lastRefreshAt = p[KEY_LAST_REFRESH] ?: 0L,
+                    lastUpdateCheck = p[KEY_LAST_UPDATE_CHECK] ?: 0L
                 )
             }
         }
@@ -72,11 +74,16 @@ class SettingsStore(context: Context) {
         appContext.dataStore.edit { it[KEY_LAST_REFRESH] = value }
     }
 
+    suspend fun setLastUpdateCheck(value: Long) {
+        appContext.dataStore.edit { it[KEY_LAST_UPDATE_CHECK] = value }
+    }
+
     private companion object {
         val KEY_WIFI_ONLY = booleanPreferencesKey("wifi_only")
         val KEY_LOW_QUALITY = booleanPreferencesKey("low_quality")
         val KEY_LAST_TRACK = stringPreferencesKey("last_track")
         val KEY_LAST_POS = longPreferencesKey("last_position")
         val KEY_LAST_REFRESH = longPreferencesKey("last_refresh")
+        val KEY_LAST_UPDATE_CHECK = longPreferencesKey("last_update_check")
     }
 }

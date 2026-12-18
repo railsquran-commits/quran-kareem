@@ -215,7 +215,8 @@ def main():
         reciters.append(rec)
         print(f"  {name}: {len(recs)} recitation(s), " + ", ".join(f"{r['id']}({len(r['available'])})" for r in recs))
 
-    catalog = {"version": 1, "surahs": surah_list, "reciters": reciters}
+    from custom_entries import apply as apply_custom
+    catalog = apply_custom({"version": 2, "surahs": surah_list, "reciters": reciters})
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, separators=(",", ":"))

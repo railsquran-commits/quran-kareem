@@ -67,11 +67,16 @@ fun HomeScreen(
     val userAudio by vm.userAudio.collectAsState()
     val settings by vm.settings.collectAsState()
     var query by remember { mutableStateOf("") }
+    var tab by remember { mutableStateOf(0) }
 
     val reciters = remember(catalog, userAudio) { vm.allReciters(catalog, userAudio) }
-    val filtered = remember(reciters, query) {
+    val tabReciters = remember(reciters, tab) {
+        if (tab == 1) reciters.filter { it.source == "nawadir" }
+        else reciters.filter { it.source != "nawadir" }
+    }
+    val filtered = remember(tabReciters, query) {
         val q = normalizeArabic(query.trim())
-        if (q.isEmpty()) reciters else reciters.filter { normalizeArabic(it.name).contains(q) }
+        if (q.isEmpty()) tabReciters else tabReciters.filter { normalizeArabic(it.name).contains(q) }
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -82,6 +87,18 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    ChoiceChip(text = "الشيوخ", selected = tab == 0, onClick = { tab = 0 })
+                    ChoiceChip(text = "نوادر", selected = tab == 1, onClick = { tab = 1 })
+                }
+            }
+            item { UpdateBanner(vm) }
+            item {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
@@ -90,7 +107,9 @@ fun HomeScreen(
                         .padding(horizontal = 16.dp),
                     singleLine = true,
                     shape = RoundedCornerShape(18.dp),
-                    placeholder = { Text("ابحث باسم القارئ…", color = TextSecondary) },
+                    placeholder = {
+                        Text(if (tab == 1) "ابحث في النوادر…" else "ابحث باسم القارئ…", color = TextSecondary)
+                    },
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, tint = TextSecondary) },
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Gold,
@@ -124,8 +143,8 @@ fun HomeScreen(
             if (filtered.isEmpty()) {
                 item {
                     EmptyState(
-                        title = "لا يوجد قارئ بهذا الاسم",
-                        subtitle = "جرّب اسمًا آخر، أو أضف تلاوتك من زر «إضافة تلاوتي»"
+                        title = if (tab == 1) "لا توجد نتائج" else "لا يوجد قارئ بهذا الاسم",
+                        subtitle = if (tab == 1) "جرّب كلمة بحث أخرى" else "جرّب اسمًا آخر، أو أضف تلاوتك من زر «إضافة تلاوتي»"
                     )
                 }
             }
@@ -155,7 +174,7 @@ private fun HomeHeader() {
             Ornament(modifier = Modifier.width(220.dp), height = 18.dp)
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "قرآن كريم",
+                text = "دولة التلاوة",
                 color = Gold,
                 fontFamily = AmiriFamily,
                 fontWeight = FontWeight.Bold,

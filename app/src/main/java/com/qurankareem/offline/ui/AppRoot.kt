@@ -194,7 +194,7 @@ private fun MiniPlayer(
                     .padding(start = 14.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                GoldAvatar(text = "ق", size = 40.dp)
+                GoldAvatar(text = "د", size = 40.dp)
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(

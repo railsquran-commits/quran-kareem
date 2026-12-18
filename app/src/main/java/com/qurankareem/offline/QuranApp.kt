@@ -7,6 +7,7 @@ import com.qurankareem.offline.data.Repo
 import com.qurankareem.offline.data.SettingsStore
 import com.qurankareem.offline.download.DownloadEngine
 import com.qurankareem.offline.playback.PlayerController
+import com.qurankareem.offline.update.UpdateManager
 
 class QuranApp : Application() {
     lateinit var repo: Repo
@@ -19,6 +20,8 @@ class QuranApp : Application() {
         private set
     lateinit var player: PlayerController
         private set
+    lateinit var updates: UpdateManager
+        private set
 
     override fun onCreate() {
         super.onCreate()
@@ -27,7 +30,9 @@ class QuranApp : Application() {
         catalogRepo = CatalogRepository(CatalogStore(this), settings)
         downloads = DownloadEngine(this, repo, settings)
         player = PlayerController(this, repo, settings)
+        updates = UpdateManager(this, settings)
         downloads.recover()
         player.connect()
+        updates.checkIfStale()
     }
 }

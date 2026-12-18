@@ -180,8 +180,11 @@ fun reciterSubtitle(reciter: Reciter): String {
         val n = reciter.totalTracks
         return "صوتي · ${n.toArabicDigits()} ${if (n == 1) "تلاوة" else "تلاوات"} — محفوظة على الجهاز"
     }
-    if (reciter.source == "nourelquran") {
+    if (reciter.source == "nourelquran" || reciter.source == "abdullah") {
         return "تسجيلات متاحة فقط · ${reciter.totalTracks.toArabicDigits()} تسجيلًا — ليست مصحفًا كاملًا"
+    }
+    if (reciter.source == "nawadir") {
+        return "نوادر التلاوات · ${reciter.totalTracks.toArabicDigits()} تسجيلًا — تسجيلات متاحة فقط"
     }
     val recs = reciter.recitations
     val maxCount = reciter.totalTracks
