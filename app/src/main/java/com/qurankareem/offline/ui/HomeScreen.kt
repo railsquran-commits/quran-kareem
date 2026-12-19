@@ -113,7 +113,7 @@ fun HomeScreen(
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, tint = TextSecondary) },
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Gold,
-                        unfocusedBorderColor = Gold.copy(alpha = 0.25f),
+                        unfocusedBorderColor = BorderColor,
                         focusedContainerColor = CardNavy,
                         unfocusedContainerColor = CardNavy,
                         cursorColor = Gold,
@@ -132,7 +132,7 @@ fun HomeScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, Gold.copy(alpha = 0.55f)),
+                    border = BorderStroke(1.dp, BorderColor),
                     contentPadding = PaddingValues(vertical = 11.dp)
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null, tint = Gold)
@@ -200,7 +200,7 @@ private fun ResumeCard(settings: AppSettings, onResume: () -> Unit) {
             .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(20.dp),
         color = CardNavy2,
-        border = BorderStroke(1.dp, Gold.copy(alpha = 0.35f))
+        border = BorderStroke(1.dp, BorderColor)
     ) {
         Row(
             modifier = Modifier.padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
@@ -210,10 +210,10 @@ private fun ResumeCard(settings: AppSettings, onResume: () -> Unit) {
                 modifier = Modifier
                     .size(42.dp)
                     .clip(CircleShape)
-                    .background(Brush.verticalGradient(listOf(Gold, GoldDark))),
+                    .background(AccentGradient),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.History, contentDescription = null, tint = Navy)
+                Icon(Icons.Rounded.History, contentDescription = null, tint = Bg)
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
@@ -243,10 +243,10 @@ private fun ResumeCard(settings: AppSettings, onResume: () -> Unit) {
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(Gold),
+                        .background(AccentGradient),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Rounded.PlayArrow, contentDescription = "متابعة", tint = Navy)
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = "متابعة", tint = Bg)
                 }
             }
         }
@@ -275,7 +275,7 @@ private fun ReciterCard(
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(20.dp),
         color = CardNavy,
-        border = BorderStroke(1.dp, Gold.copy(alpha = 0.10f))
+        border = BorderStroke(1.dp, BorderColor)
     ) {
         Row(
             modifier = Modifier.padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
@@ -314,7 +314,7 @@ private fun ReciterCard(
                             .height(4.dp)
                             .clip(RoundedCornerShape(2.dp)),
                         color = Gold,
-                        trackColor = CardNavy2,
+                        trackColor = SelectedBg,
                         drawStopIndicator = {}
                     )
                     Spacer(Modifier.height(3.dp))
@@ -333,10 +333,10 @@ private fun ReciterCard(
                     modifier = Modifier
                         .size(38.dp)
                         .clip(CircleShape)
-                        .background(CardNavy2),
+                        .background(AccentGradient),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Rounded.PlayArrow, contentDescription = "تشغيل", tint = Gold)
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = "تشغيل", tint = Bg)
                 }
             }
             IconButton(onClick = onDownload) {

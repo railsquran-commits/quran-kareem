@@ -86,7 +86,7 @@ fun PlayerScreen(vm: AppViewModel, onBack: () -> Unit) {
             Surface(
                 shape = RoundedCornerShape(28.dp),
                 color = CardNavy,
-                border = BorderStroke(1.dp, Gold.copy(alpha = 0.25f)),
+                border = BorderStroke(1.dp, BorderColor),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -101,7 +101,7 @@ fun PlayerScreen(vm: AppViewModel, onBack: () -> Unit) {
                                 .size(106.dp)
                                 .clip(CircleShape)
                                 .background(CardNavy2)
-                                .border(1.5.dp, Gold.copy(alpha = 0.45f), CircleShape)
+                                .border(1.5.dp, BorderColor, CircleShape)
                         )
                         GoldAvatar(text = "ق", size = 84.dp)
                     }
@@ -138,7 +138,7 @@ fun PlayerScreen(vm: AppViewModel, onBack: () -> Unit) {
                         colors = SliderDefaults.colors(
                             thumbColor = Gold,
                             activeTrackColor = Gold,
-                            inactiveTrackColor = CardNavy2
+                            inactiveTrackColor = SelectedBg
                         )
                     )
                     Row(
@@ -332,8 +332,8 @@ private fun PlayerChip(
         onClick = onClick,
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        color = if (active) Gold.copy(alpha = 0.16f) else CardNavy,
-        border = BorderStroke(1.dp, if (active) Gold.copy(alpha = 0.6f) else Gold.copy(alpha = 0.12f))
+        color = if (active) SelectedBg else CardNavy,
+        border = BorderStroke(1.dp, BorderColor)
     ) {
         Column(
             modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp),

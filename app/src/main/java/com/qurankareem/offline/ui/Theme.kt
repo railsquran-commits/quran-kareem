@@ -15,14 +15,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.qurankareem.offline.R
 
-val Navy = Color(0xFF0E1B2C)
-val CardNavy = Color(0xFF15263A)
-val CardNavy2 = Color(0xFF1C3148)
-val Gold = Color(0xFFE6C77A)
-val GoldDark = Color(0xFFC2A055)
-val TextPrimary = Color(0xFFF2EEE3)
-val TextSecondary = Color(0xFF93A1B3)
+// Night emerald × turquoise palette
+val Bg = Color(0xFF081B1A)
+val CardBg = Color(0xFF0F2624)
+val ElevatedBg = Color(0xFF153230)
+val SelectedBg = Color(0xFF1C3E3B)
+val Accent = Color(0xFF6FD3BE)
+val AccentDark = Color(0xFF4FA896)
+val DividerColor = Color(0x296FD3BE) // #6FD3BE at 16%
+val BorderColor = Color(0x6B6FD3BE) // #6FD3BE at 42%
+val AvatarBg = Color(0xFF143634)
+val TextPrimary = Color(0xFFECF3F0)
+val TextSecondary = Color(0xFF8FA9A4)
 val ErrorRed = Color(0xFFFF9E9E)
+
+// Legacy names kept so screens keep working with the new palette
+val Navy = Bg
+val CardNavy = CardBg
+val CardNavy2 = ElevatedBg
+val Gold = Accent
+val GoldDark = AccentDark
 
 val CairoFamily = FontFamily(
     Font(R.font.cairo, FontWeight.Normal),
@@ -49,31 +61,31 @@ private val AppTypography = Typography(
 )
 
 private val AppColors = darkColorScheme(
-    primary = Gold,
-    onPrimary = Navy,
-    primaryContainer = GoldDark,
-    onPrimaryContainer = Navy,
-    secondary = GoldDark,
-    onSecondary = Navy,
-    secondaryContainer = CardNavy2,
+    primary = Accent,
+    onPrimary = Bg,
+    primaryContainer = AccentDark,
+    onPrimaryContainer = Bg,
+    secondary = AccentDark,
+    onSecondary = Bg,
+    secondaryContainer = SelectedBg,
     onSecondaryContainer = TextPrimary,
-    tertiary = Gold,
-    onTertiary = Navy,
-    background = Navy,
+    tertiary = Accent,
+    onTertiary = Bg,
+    background = Bg,
     onBackground = TextPrimary,
-    surface = CardNavy,
+    surface = CardBg,
     onSurface = TextPrimary,
-    surfaceVariant = CardNavy2,
+    surfaceVariant = ElevatedBg,
     onSurfaceVariant = TextSecondary,
-    surfaceContainerLowest = Navy,
-    surfaceContainerLow = CardNavy,
-    surfaceContainer = CardNavy,
-    surfaceContainerHigh = CardNavy2,
-    surfaceContainerHighest = CardNavy2,
-    outline = GoldDark,
-    outlineVariant = CardNavy2,
+    surfaceContainerLowest = Bg,
+    surfaceContainerLow = CardBg,
+    surfaceContainer = CardBg,
+    surfaceContainerHigh = ElevatedBg,
+    surfaceContainerHighest = SelectedBg,
+    outline = AccentDark,
+    outlineVariant = BorderColor,
     error = ErrorRed,
-    onError = Navy
+    onError = Bg
 )
 
 @Composable

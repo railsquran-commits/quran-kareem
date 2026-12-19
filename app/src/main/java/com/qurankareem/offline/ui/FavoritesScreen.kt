@@ -91,8 +91,8 @@ private fun FavoriteRow(
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onPlay),
         shape = RoundedCornerShape(16.dp),
-        color = if (isCurrent) CardNavy2 else CardNavy,
-        border = BorderStroke(1.dp, if (isCurrent) Gold.copy(alpha = 0.55f) else Gold.copy(alpha = 0.08f))
+        color = if (isCurrent) SelectedBg else CardNavy,
+        border = BorderStroke(1.dp, BorderColor)
     ) {
         Row(
             modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
@@ -102,7 +102,7 @@ private fun FavoriteRow(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(Gold.copy(alpha = 0.15f)),
+                    .background(AvatarBg),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(Icons.Rounded.Favorite, contentDescription = null, tint = Gold, modifier = Modifier.size(20.dp))
@@ -132,10 +132,10 @@ private fun FavoriteRow(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(CardNavy2),
+                        .background(AccentGradient),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Rounded.PlayArrow, contentDescription = "تشغيل", tint = Gold)
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = "تشغيل", tint = Bg)
                 }
             }
             IconButton(onClick = onRemove) {

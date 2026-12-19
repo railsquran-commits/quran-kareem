@@ -52,7 +52,7 @@ fun UpdateBanner(vm: AppViewModel, modifier: Modifier = Modifier) {
             .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(20.dp),
         color = CardNavy2,
-        border = BorderStroke(1.dp, Gold.copy(alpha = 0.45f))
+        border = BorderStroke(1.dp, BorderColor)
     ) {
         Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -85,20 +85,18 @@ fun UpdateBanner(vm: AppViewModel, modifier: Modifier = Modifier) {
                         color = Gold,
                         strokeWidth = 2.5.dp
                     )
-                    state.readyToInstall || state.error != null -> Button(
+                    state.readyToInstall || state.error != null -> GradientButton(
                         onClick = {
                             if (state.readyToInstall) vm.startUpdate() else vm.openUpdatePage()
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy),
                         shape = RoundedCornerShape(12.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                     ) {
                         Text("تحديث", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                     }
-                    else -> Button(
+                    else -> GradientButton(
                         onClick = { vm.startUpdate() },
                         enabled = info != null,
-                        colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy),
                         shape = RoundedCornerShape(12.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                     ) {
@@ -158,7 +156,7 @@ fun UpdateSettingsCard(vm: AppViewModel) {
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = CardNavy,
-        border = BorderStroke(1.dp, Gold.copy(alpha = 0.10f)),
+        border = BorderStroke(1.dp, BorderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.fillMaxWidth().padding(14.dp)) {
@@ -176,16 +174,15 @@ fun UpdateSettingsCard(vm: AppViewModel) {
                 )
             }
             Spacer(Modifier.height(10.dp))
-            Button(
+            GradientButton(
                 onClick = { vm.checkUpdates() },
                 enabled = !state.checking && !state.downloading,
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy),
                 contentPadding = PaddingValues(vertical = 10.dp)
             ) {
                 if (state.checking) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Navy, strokeWidth = 2.dp)
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Bg, strokeWidth = 2.dp)
                 } else {
                     Icon(Icons.Rounded.SystemUpdate, contentDescription = null, modifier = Modifier.size(20.dp))
                 }

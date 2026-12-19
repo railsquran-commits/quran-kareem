@@ -85,7 +85,7 @@ fun AddOwnScreen(vm: AppViewModel, onBack: () -> Unit) {
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Gold,
-                    unfocusedBorderColor = Gold.copy(alpha = 0.3f),
+                    unfocusedBorderColor = BorderColor,
                     focusedContainerColor = CardNavy,
                     unfocusedContainerColor = CardNavy,
                     cursorColor = Gold,
@@ -99,7 +99,7 @@ fun AddOwnScreen(vm: AppViewModel, onBack: () -> Unit) {
                 onClick = { launcher.launch(arrayOf("audio/mpeg", "audio/*")) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(1.dp, Gold.copy(alpha = 0.5f)),
+                border = BorderStroke(1.dp, BorderColor),
                 contentPadding = PaddingValues(vertical = 12.dp)
             ) {
                 Icon(Icons.Rounded.LibraryMusic, contentDescription = null, tint = Gold)
@@ -116,7 +116,7 @@ fun AddOwnScreen(vm: AppViewModel, onBack: () -> Unit) {
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = CardNavy,
-                        border = BorderStroke(1.dp, Gold.copy(alpha = 0.10f)),
+                        border = BorderStroke(1.dp, BorderColor),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -148,17 +148,11 @@ fun AddOwnScreen(vm: AppViewModel, onBack: () -> Unit) {
                     }
                 }
             }
-            Button(
+            GradientButton(
                 onClick = { vm.saveUserAudio(name) { onBack() } },
                 enabled = pending.isNotEmpty() && pending.all { it.surah != null },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Gold,
-                    contentColor = Navy,
-                    disabledContainerColor = CardNavy2,
-                    disabledContentColor = TextSecondary
-                ),
                 contentPadding = PaddingValues(vertical = 13.dp)
             ) {
                 Icon(Icons.Rounded.Save, contentDescription = null)

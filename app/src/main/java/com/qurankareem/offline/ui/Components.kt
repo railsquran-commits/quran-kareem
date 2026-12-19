@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +18,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +30,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -40,6 +46,37 @@ import com.qurankareem.offline.R
 import com.qurankareem.offline.data.Reciter
 import com.qurankareem.offline.util.styleLabel
 import com.qurankareem.offline.util.toArabicDigits
+
+/** Gradient used for buttons and active elements: #6FD3BE → #4FA896. */
+val AccentGradient: Brush = Brush.verticalGradient(listOf(Accent, AccentDark))
+
+@Composable
+fun GradientButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    shape: Shape = RoundedCornerShape(14.dp),
+    contentPadding: PaddingValues = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+    content: @Composable () -> Unit
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier
+            .clip(shape)
+            .background(if (enabled) AccentGradient else SolidColor(CardNavy2), shape),
+        shape = shape,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = Color.Transparent,
+            contentColor = Bg,
+            disabledContainerColor = Color.Transparent,
+            disabledContentColor = TextSecondary
+        ),
+        contentPadding = contentPadding
+    ) {
+        content()
+    }
+}
 
 @Composable
 fun Ornament(modifier: Modifier = Modifier, height: Dp = 16.dp) {
@@ -61,12 +98,12 @@ fun GoldAvatar(
         modifier = Modifier
             .size(size)
             .clip(CircleShape)
-            .background(Brush.verticalGradient(listOf(Gold, GoldDark))),
+            .background(AvatarBg),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            color = Navy,
+            color = Gold,
             fontFamily = AmiriFamily,
             fontWeight = FontWeight.Bold,
             fontSize = fontSize
@@ -157,17 +194,20 @@ fun ChoiceChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val shape = RoundedCornerShape(50)
     Surface(
         onClick = onClick,
-        modifier = modifier,
-        shape = RoundedCornerShape(50),
-        color = if (selected) Gold else CardNavy2,
-        border = BorderStroke(1.dp, if (selected) Gold else Gold.copy(alpha = 0.25f))
+        modifier = modifier
+            .clip(shape)
+            .background(if (selected) AccentGradient else SolidColor(CardNavy2), shape),
+        shape = shape,
+        color = Color.Transparent,
+        border = BorderStroke(1.dp, if (selected) Accent else BorderColor)
     ) {
         Text(
             text = text,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            color = if (selected) Navy else TextPrimary,
+            color = if (selected) Bg else TextPrimary,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
         )
@@ -203,7 +243,7 @@ fun ThinDivider(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(Gold.copy(alpha = 0.12f))
+            .background(DividerColor)
     )
 }
 
@@ -219,7 +259,7 @@ fun RoundIconButton(
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(if (background) CardNavy2 else androidx.compose.ui.graphics.Color.Transparent)
+            .background(if (background) CardNavy2 else Color.Transparent)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {

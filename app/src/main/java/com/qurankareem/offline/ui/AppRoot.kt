@@ -120,7 +120,7 @@ fun AppRoot(vm: AppViewModel) {
                 Surface(
                     color = CardNavy2,
                     shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(1.dp, Gold.copy(alpha = 0.35f))
+                    border = BorderStroke(1.dp, BorderColor)
                 ) {
                     Text(
                         text = message.orEmpty(),
@@ -152,7 +152,7 @@ private fun BottomBar(current: Screen, onSelect: (Screen) -> Unit) {
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = Gold,
                     selectedTextColor = Gold,
-                    indicatorColor = CardNavy2,
+                    indicatorColor = SelectedBg,
                     unselectedIconColor = TextSecondary,
                     unselectedTextColor = TextSecondary
                 )
@@ -172,7 +172,7 @@ private fun MiniPlayer(
     Surface(
         color = CardNavy2,
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
-        border = BorderStroke(1.dp, Gold.copy(alpha = 0.16f)),
+        border = BorderStroke(1.dp, BorderColor),
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))

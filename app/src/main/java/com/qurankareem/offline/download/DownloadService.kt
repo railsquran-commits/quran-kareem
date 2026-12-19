@@ -26,6 +26,8 @@ class DownloadService : Service() {
         mgr.createNotificationChannel(
             NotificationChannel(CHANNEL_ID, "تحميل التلاوات", NotificationManager.IMPORTANCE_LOW).apply {
                 setShowBadge(false)
+                enableLights(true)
+                lightColor = android.graphics.Color.parseColor("#6FD3BE")
                 description = "تقدّم تحميل السور"
             }
         )
@@ -58,6 +60,7 @@ class DownloadService : Service() {
         )
         val b = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_download)
+            .setColor(android.graphics.Color.parseColor("#6FD3BE"))
             .setContentTitle(title)
             .setContentText(sub ?: "")
             .setContentIntent(pi)

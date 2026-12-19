@@ -101,11 +101,11 @@ fun SettingsScreen(vm: AppViewModel) {
                         checked = settings.wifiOnly,
                         onCheckedChange = { vm.setWifiOnly(it) },
                         colors = SwitchDefaults.colors(
-                            checkedThumbColor = Navy,
+                            checkedThumbColor = Bg,
                             checkedTrackColor = Gold,
                             uncheckedThumbColor = TextSecondary,
-                            uncheckedTrackColor = CardNavy2,
-                            uncheckedBorderColor = Gold.copy(alpha = 0.3f)
+                            uncheckedTrackColor = SelectedBg,
+                            uncheckedBorderColor = BorderColor
                         )
                     )
                 }
@@ -216,7 +216,7 @@ fun SettingsScreen(vm: AppViewModel) {
                     enabled = !refreshing,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, Gold.copy(alpha = 0.45f)),
+                    border = BorderStroke(1.dp, BorderColor),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Gold),
                     contentPadding = PaddingValues(vertical = 10.dp)
                 ) {
@@ -233,7 +233,7 @@ fun SettingsScreen(vm: AppViewModel) {
                     onClick = { vm.clearCache() },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, Gold.copy(alpha = 0.45f)),
+                    border = BorderStroke(1.dp, BorderColor),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Gold),
                     contentPadding = PaddingValues(vertical = 10.dp)
                 ) {
@@ -405,7 +405,7 @@ private fun SettingsCard(content: @Composable () -> Unit) {
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = CardNavy,
-        border = BorderStroke(1.dp, Gold.copy(alpha = 0.10f)),
+        border = BorderStroke(1.dp, BorderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.fillMaxWidth().padding(14.dp)) { content() }

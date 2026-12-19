@@ -48,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -110,7 +111,7 @@ fun ReciterScreen(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
                 shape = RoundedCornerShape(14.dp),
                 color = CardNavy2,
-                border = BorderStroke(1.dp, Gold.copy(alpha = 0.2f))
+                border = BorderStroke(1.dp, BorderColor)
             ) {
                 Text(
                     text = reciter.note,
@@ -145,12 +146,11 @@ fun ReciterScreen(
             )
             Spacer(Modifier.weight(1f))
             if (!reciter.isUser) {
-                Button(
+                GradientButton(
                     onClick = {
                         if (remaining == 0) vm.showMessage("كل التلاوات المتاحة محمّلة بالفعل")
                         else showAllDialog = true
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy),
                     shape = RoundedCornerShape(14.dp),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                 ) {
@@ -265,8 +265,8 @@ private fun TrackRow(
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
-        color = if (isCurrent) CardNavy2 else CardNavy,
-        border = BorderStroke(1.dp, if (isCurrent) Gold.copy(alpha = 0.55f) else Gold.copy(alpha = 0.08f))
+        color = if (isCurrent) SelectedBg else CardNavy,
+        border = BorderStroke(1.dp, BorderColor)
     ) {
         Row(
             modifier = Modifier.padding(start = 10.dp, end = 2.dp, top = 8.dp, bottom = 8.dp),
@@ -276,15 +276,15 @@ private fun TrackRow(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(if (isCurrent) Gold else CardNavy2),
+                    .background(if (isCurrent) AccentGradient else SolidColor(CardNavy2)),
                 contentAlignment = Alignment.Center
             ) {
                 if (isCurrent && isPlaying) {
-                    Icon(Icons.Rounded.GraphicEq, contentDescription = null, tint = Navy, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Rounded.GraphicEq, contentDescription = null, tint = Bg, modifier = Modifier.size(20.dp))
                 } else {
                     Text(
                         text = (track.surah ?: (index + 1)).toArabicDigits(),
-                        color = if (isCurrent) Navy else Gold,
+                        color = if (isCurrent) Bg else Gold,
                         fontFamily = AmiriFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp
@@ -343,7 +343,7 @@ private fun TrackRow(
                             progress = { dl.progress },
                             modifier = Modifier.size(24.dp),
                             color = Gold,
-                            trackColor = CardNavy2,
+                            trackColor = SelectedBg,
                             strokeWidth = 2.5.dp
                         )
                         IconButton(onClick = onCancel, modifier = Modifier.size(36.dp)) {
